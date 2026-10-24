@@ -4,7 +4,9 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            #region Requirement 1
+            Console.WriteLine("ReadMore Books - EF Core Console Application");
+            #endregion
         }
     }
 }
