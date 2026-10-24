@@ -9,6 +9,27 @@ namespace G_NET_84_EF01
             #region Requirement 1
             Console.WriteLine("ReadMore Books - EF Core Console Application");
             #endregion
+
+
+            #region Requirement 6
+            using var context = new BookstoreContext();
+
+            Console.WriteLine($"Database: {context.Database.GetDbConnection().Database}");
+            Console.WriteLine($"Can connect: {context.Database.CanConnect()}");
+            Console.WriteLine();
+
+            foreach (var entity in context.Model.GetEntityTypes())
+            {
+                Console.WriteLine($"Table: {entity.GetTableName()}");
+                foreach (var property in entity.GetProperties())
+                {
+                    string nullability = property.IsNullable ? "NULL" : "NOT NULL";
+                    string key = property.IsPrimaryKey() ? "  [PK]" : "";
+                    Console.WriteLine($"   {property.Name} ({property.GetColumnType()}) {nullability}{key}");
+                }
+                Console.WriteLine();
+            }
+            #endregion
         }
     }
     #region Requirement 4
