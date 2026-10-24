@@ -1,4 +1,6 @@
-﻿namespace G_NET_84_EF01
+﻿using G_NET_84_EF01;
+using Microsoft.EntityFrameworkCore;
+namespace G_NET_84_EF01
 {
     internal class Program
     {
@@ -49,3 +51,12 @@
     }
     #endregion
 }
+
+#region Requirement 5
+public class BookstoreContext : DbContext
+{
+    public DbSet<Book> Books { get; set; } = null!;
+    public DbSet<Author> Authors { get; set; } = null!;
+    public DbSet<Category> Categories { get; set; } = null!;
+}
+#endregion
