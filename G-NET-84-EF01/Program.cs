@@ -32,6 +32,12 @@ namespace G_NET_84_EF01
             #endregion
         }
     }
+
+    #region Requirement 2
+    // No Data Annotations and no Fluent API anywhere in this project.
+    // Keys, nullability, column types and relationships are decided by EF Core conventions.
+    #endregion
+
     #region Requirement 4
     public class Book
     {
